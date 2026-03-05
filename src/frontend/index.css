@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Warm Indian street food palette — saffron, mango, lush green */
+    /* Background: warm cream/ivory */
+    --background: 0.97 0.015 85;
+    --foreground: 0.22 0.04 45;
+
+    /* Card: pure warm white */
+    --card: 1 0.005 90;
+    --card-foreground: 0.22 0.04 45;
+
+    /* Popover */
+    --popover: 1 0.005 90;
+    --popover-foreground: 0.22 0.04 45;
+
+    /* Primary: saffron/mango orange */
+    --primary: 0.68 0.18 55;
+    --primary-foreground: 0.98 0.01 90;
+
+    /* Secondary: warm turmeric yellow */
+    --secondary: 0.92 0.12 85;
+    --secondary-foreground: 0.3 0.08 55;
+
+    /* Muted: soft warm grey */
+    --muted: 0.93 0.02 80;
+    --muted-foreground: 0.52 0.04 60;
+
+    /* Accent: fresh green */
+    --accent: 0.62 0.17 145;
+    --accent-foreground: 0.98 0.01 90;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border / Input */
+    --border: 0.88 0.04 80;
+    --input: 0.88 0.04 80;
+    --ring: 0.68 0.18 55;
+
+    /* Chart colors */
+    --chart-1: 0.68 0.18 55;
+    --chart-2: 0.62 0.17 145;
+    --chart-3: 0.72 0.15 200;
+    --chart-4: 0.82 0.16 80;
+    --chart-5: 0.65 0.22 25;
+
+    /* Sidebar */
+    --sidebar: 0.94 0.025 80;
+    --sidebar-foreground: 0.22 0.04 45;
+    --sidebar-primary: 0.68 0.18 55;
+    --sidebar-primary-foreground: 0.98 0.01 90;
+    --sidebar-accent: 0.62 0.17 145;
+    --sidebar-accent-foreground: 0.98 0.01 90;
+    --sidebar-border: 0.88 0.04 80;
+    --sidebar-ring: 0.68 0.18 55;
+
+    /* Custom stall tokens */
+    --stall-orange: 0.68 0.18 55;
+    --stall-orange-light: 0.88 0.1 70;
+    --stall-green: 0.55 0.19 145;
+    --stall-green-dark: 0.42 0.16 145;
+    --stall-yellow: 0.85 0.15 90;
+    --stall-cream: 0.97 0.015 85;
+    --stall-warm-dark: 0.22 0.04 45;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cabinet Grotesk', 'Figtree', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, oklch(0.92 0.08 70 / 0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, oklch(0.88 0.1 145 / 0.3) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+/* Stall-specific utility classes */
+@layer utilities {
+  .stall-gradient-header {
+    background: linear-gradient(
+      135deg,
+      oklch(0.68 0.18 55) 0%,
+      oklch(0.72 0.2 40) 40%,
+      oklch(0.62 0.17 25) 100%
+    );
+  }
+
+  .drink-card-shadow {
+    box-shadow:
+      0 4px 6px -1px oklch(0.68 0.18 55 / 0.12),
+      0 2px 4px -2px oklch(0.68 0.18 55 / 0.08);
+  }
+
+  .drink-card-shadow-hover {
+    box-shadow:
+      0 20px 25px -5px oklch(0.68 0.18 55 / 0.2),
+      0 8px 10px -6px oklch(0.68 0.18 55 / 0.12);
+  }
+
+  .bottom-bar-blur {
+    backdrop-filter: blur(16px) saturate(180%);
+    background: oklch(0.98 0.01 80 / 0.92);
+    border-top: 1.5px solid oklch(0.88 0.04 80 / 0.8);
+  }
+
+  .qty-btn {
+    @apply w-9 h-9 flex items-center justify-center rounded-full font-bold text-lg transition-all duration-150;
+    background: oklch(var(--stall-orange));
+    color: oklch(var(--primary-foreground));
+  }
+
+  .qty-btn:hover {
+    background: oklch(0.62 0.2 50);
+    transform: scale(1.1);
+  }
+
+  .qty-btn:active {
+    transform: scale(0.95);
+  }
+
+  .qty-btn:disabled {
+    background: oklch(0.88 0.04 80);
+    color: oklch(0.6 0.02 60);
+    transform: none;
+    cursor: not-allowed;
+  }
+}
